@@ -1,0 +1,1 @@
+//mi comunicacion con la api, preguntar si la palabra existe 
