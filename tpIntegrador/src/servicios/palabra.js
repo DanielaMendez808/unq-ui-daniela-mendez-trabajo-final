@@ -4,5 +4,5 @@ export const palabraExiste = async (word) => {
   const response = await api.get("/api/validate", {
     params: { word },
   });
-  return response.data;
+  return response.data.exists;
 };
