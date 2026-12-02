@@ -1,0 +1,135 @@
+.final {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.final__titulo {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+.final__dato {
+  font-size: 1.3rem;
+  margin: 0.4rem 0;
+}
+
+.final__dato--grande {
+  font-size: 1.8rem;
+  margin-top: 1rem;
+}
+
+.final__mejor {
+  margin: 0.8rem 0 0;
+  color: #555;
+}
+
+/* Fila de acciones: nombre | jugar de nuevo | leaderboard */
+.final__acciones {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.final__nombre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  flex: 1;
+  max-width: 320px;
+}
+
+.final__nombre input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: #c8d0da;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+.final__nombre input:focus {
+  box-shadow: 0 0 0 3px #e2a9f0;
+}
+
+.final__nombre input:disabled {
+  opacity: 0.6;
+}
+
+.btn-guardar {
+  padding: 0.4rem 1rem;
+  border: 1px solid #8b5fa0;
+  border-radius: 6px;
+  background: #e2a9f0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-jugar {
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #6a1fc2;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #8a1fd8, #d9a8ff);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-leaderboard {
+  padding: 0.9rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cf3fd0, #ffb3f5);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-jugar:hover,
+.btn-leaderboard:hover,
+.btn-guardar:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.final__mensaje {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+/* Celular */
+@media (max-width: 700px) {
+  .final {
+    margin: 0;
+    padding: 1.2rem;
+    border-radius: 0;
+  }
+
+  .final__acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .final__nombre {
+    max-width: none;
+    align-items: stretch;
+  }
+
+  .btn-guardar {
+    align-self: flex-start;
+  }
+}

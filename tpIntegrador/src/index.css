@@ -1,2 +1,11 @@
 /*estilos globales*/
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  font-family: "Open Sans", system-ui, sans-serif;
+  background: #eef0f5;
+  color: #000;
+}

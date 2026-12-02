@@ -1,0 +1,148 @@
+.juego {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.juego__titulo {
+  font-size: 2.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.juego h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+/* Fila de arriba: corazón letra | input | corazón tiempo */
+.juego__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.juego__bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.juego__form {
+  flex: 1;
+}
+
+.juego__form input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: #c8d0da;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+.juego__form input:focus {
+  box-shadow: 0 0 0 3px #e2a9f0;
+}
+
+.juego__mensaje {
+  color: #c0264b;
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+/* Fila de abajo: cadena | puntaje */
+.juego__abajo {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+
+.juego__cadena {
+  flex: 2;
+  min-height: 160px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 1.2rem;
+  background: #e2a9f0;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.juego__vacio {
+  font-size: 0.85rem;
+}
+
+.juego__abajo .juego__bloque {
+  flex: 1;
+}
+
+.juego__puntaje {
+  width: 100%;
+  padding: 0.9rem;
+  background: #bfff6e;
+  border-radius: 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Corazón */
+.corazon {
+  position: relative;
+  width: 90px;
+  height: 82px;
+}
+
+.corazon svg {
+  width: 100%;
+  height: 100%;
+  fill: #ff69c0;
+}
+
+.corazon__texto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6px;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+/* Celular */
+@media (max-width: 700px) {
+  .juego {
+    margin: 0;
+    padding: 1.2rem;
+    border-radius: 0;
+  }
+
+  .juego__titulo {
+    font-size: 1.7rem;
+  }
+
+  .juego__fila {
+    flex-wrap: wrap;
+  }
+
+  .juego__form {
+    order: 3;          /* el input baja debajo de los dos corazones */
+    flex-basis: 100%;
+  }
+
+  .juego__abajo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
