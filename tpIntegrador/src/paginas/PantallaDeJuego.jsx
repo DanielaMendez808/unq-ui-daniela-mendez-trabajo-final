@@ -1,34 +1,46 @@
 import { useState, useEffect } from "react";
-import { palabraExiste } from "../servicios/api";
+import { palabraExiste } from "../servicios/palabra";
 import "../estilos/PantallaDeJuego.css";
+import PantallaDeFin from "../componentes/PantallaDeFin";
 
-export default function PantallaJuego({ onTerminar }) {
+export default function PantallaDeJuego() {
   const [palabras, setPalabras] = useState([]);
   const [puntaje, setPuntaje] = useState(0);
   const [tiempo, setTiempo] = useState(15);
   const [iniciado, setIniciado] = useState(false);
+  const [terminado, setTerminado] = useState(false);
   const [texto, setTexto] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [validando, setValidando] = useState(false);
 
   useEffect(() => {
-    if (!iniciado) return;
+    if (!iniciado || terminado) return;
 
     if (tiempo === 0) {
-      onTerminar(palabras, puntaje);
+      setTerminado(true);
       return;
     }
+
     const id = setTimeout(() => setTiempo((t) => t - 1), 1000);
     return () => clearTimeout(id);
-    
-  }, [tiempo, iniciado]);
+  }, [tiempo, iniciado, terminado]);
+
+  function reiniciarJuego() {
+    setPalabras([]);
+    setPuntaje(0);
+    setTiempo(15);
+    setIniciado(false);
+    setTerminado(false);
+    setTexto("");
+    setMensaje("");
+    setValidando(false);
+  }
 
   async function enviarPalabra(e) {
     e.preventDefault();
-    if (validando) return;
+    if (validando || terminado) return;
 
-    const palabra = texto.toLowerCase();
-    
+    const palabra = texto.trim().toLowerCase();
 
     // Validaciones internas antes de consultar a api
     if (palabra === "") {
@@ -43,8 +55,8 @@ export default function PantallaJuego({ onTerminar }) {
       setMensaje(`Palabra inválida: tiene que empezar con "${ultima[ultima.length - 1]}"`);
       return;
     }
-    if(palabra.length == 1 ){
-        setMensaje("La palabra debe tener al menos 2 letras");
+    if (palabra.length === 1) {
+      setMensaje("La palabra debe tener al menos 2 letras");
       return;
     }
     if (palabras.includes(palabra)) {
@@ -52,15 +64,15 @@ export default function PantallaJuego({ onTerminar }) {
       return;
     }
 
-    //Pregunto por la palabra a la api
+    // Pregunto por la palabra a la api
     setValidando(true);
     try {
       const existe = await palabraExiste(palabra);
       if (!existe) {
         setMensaje("Esa palabra no existe");
       } else {
-        setPalabras([...palabras, palabra]);
-        setPuntaje(puntaje + palabra.length);
+        setPalabras((prev) => [...prev, palabra]);
+        setPuntaje((prev) => prev + palabra.length);
         setTiempo(15);
         setIniciado(true);
         setTexto("");
@@ -71,6 +83,16 @@ export default function PantallaJuego({ onTerminar }) {
     }
     setValidando(false);
   }
+
+  if (terminado) {
+    return (
+      <PantallaDeFin
+        resultado={{ palabras, puntaje }}
+        onReiniciar={reiniciarJuego}
+      />
+    );
+  }
+
   const ultima = palabras[palabras.length - 1];
   const letraInicial = ultima ? ultima[ultima.length - 1] : null;
 

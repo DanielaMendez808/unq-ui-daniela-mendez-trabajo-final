@@ -1,6 +1,7 @@
 import { obtenerLeaderboard } from "../servicios/storage";
+import { Link} from "react-router-dom";
 
-export default function Leaderboard({ onVolver }) {
+export default function Leaderboard() {
   const lista = obtenerLeaderboard();
 
   return (
@@ -36,7 +37,9 @@ export default function Leaderboard({ onVolver }) {
         </table>
       )}
 
-      <button onClick={onVolver}>Volver a jugar</button>
+      <button className="btn-leaderboard" >
+          <Link to="/">Volver a Jugar</Link>
+        </button>
     </div>
   );
 }

@@ -6,6 +6,13 @@
 body {
   margin: 0;
   font-family: "Open Sans", system-ui, sans-serif;
-  background: #eef0f5;
   color: #000;
+
+  background-color: #eef0f5;              /* color de respaldo mientras carga */
+  background-image: url("./assets/fondo1.jpg");
+  background-size: cover;                 /* cubre toda la pantalla sin deformarse */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;           /* queda quieta si hay scroll */
+  min-height: 100vh;
 }

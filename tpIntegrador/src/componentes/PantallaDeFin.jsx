@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { guardarPuntaje } from "../servicios/storage";
+import { Link } from "react-router-dom";
 import "../estilos/PantallaDeFin.css";
 
-export default function PantallaFinal({ resultado, onJugarDeNuevo, onVerLeaderboard }) {
+export default function PantallaFinal({ resultado, onReiniciar }) {
   const [nombre, setNombre] = useState("");
   const [guardado, setGuardado] = useState(false);
   const [mensaje, setMensaje] = useState("");
 
-  const { palabras, puntaje } = resultado;
+  const { palabras = [], puntaje = 0 } = resultado ?? {};
 
   // Quiero guardar la mejor palabra, que en este caso seria la mas larga.
   const mejorPalabra = palabras.reduce(
@@ -16,13 +17,13 @@ export default function PantallaFinal({ resultado, onJugarDeNuevo, onVerLeaderbo
   );
 
   function guardar() {
-    if (nombre === "") {
+    if (nombre.trim() === "") {
       setMensaje("Escribí tu nombre para guardar el puntaje");
       return;
     }
 
     guardarPuntaje({
-      nombre,
+      nombre: nombre.trim(),
       puntaje,
       cantidadPalabras: palabras.length,
       mejorPalabra,
@@ -31,6 +32,13 @@ export default function PantallaFinal({ resultado, onJugarDeNuevo, onVerLeaderbo
 
     setGuardado(true);
     setMensaje("Puntaje guardado! (˶˃ ᵕ ˂˶) .ᐟ.ᐟ");
+  }
+
+  function manejarVolverAJugar() {
+    setNombre("");
+    setGuardado(false);
+    setMensaje("");
+    onReiniciar?.();
   }
 
   return (
@@ -52,17 +60,26 @@ export default function PantallaFinal({ resultado, onJugarDeNuevo, onVerLeaderbo
             maxLength={20}
             disabled={guardado}
           />
-          <button className="btn-guardar" onClick={guardar} disabled={guardado}>
+          <button
+            type="button"
+            className="btn-guardar"
+            onClick={guardar}
+            disabled={guardado}
+          >
             Guardar Puntaje
           </button>
         </div>
 
-        <button className="btn-jugar" onClick={onJugarDeNuevo}>
+        <button
+          type="button"
+          className="btn-jugar"
+          onClick={manejarVolverAJugar}
+        >
           Jugar de nuevo
         </button>
 
-        <button className="btn-leaderboard" onClick={onVerLeaderboard}>
-          Ver Leaderboard →
+        <button type="button" className="btn-leaderboard">
+          <Link to="/leaderboard">Ver Leaderboard</Link>
         </button>
       </div>
 
