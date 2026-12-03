@@ -7,6 +7,7 @@ body {
   margin: 0;
   font-family: "Open Sans", system-ui, sans-serif;
   color: #000;
+  font-weight: 600;
 
   background-color: #eef0f5;              /* color de respaldo mientras carga */
   background-image: url("./assets/fondo1.jpg");

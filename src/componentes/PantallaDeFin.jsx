@@ -10,7 +10,7 @@ export default function PantallaFinal({ resultado, onReiniciar }) {
 
   const { palabras = [], puntaje = 0 } = resultado ?? {};
 
-  // Quiero guardar la mejor palabra, que en este caso seria la mas larga.
+
   const mejorPalabra = palabras.reduce(
     (mejor, actual) => (actual.length > mejor.length ? actual : mejor),
     ""

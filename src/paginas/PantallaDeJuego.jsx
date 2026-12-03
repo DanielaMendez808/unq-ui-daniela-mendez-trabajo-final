@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { palabraExiste } from "../servicios/palabra";
 import "../estilos/PantallaDeJuego.css";
 import PantallaDeFin from "../componentes/PantallaDeFin";
@@ -12,6 +13,10 @@ export default function PantallaDeJuego() {
   const [texto, setTexto] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [validando, setValidando] = useState(false);
+
+  // Datos calculados a partir de las palabras
+  const ultima = palabras[palabras.length - 1];
+  const letraInicial = ultima ? ultima[ultima.length - 1] : null;
 
   useEffect(() => {
     if (!iniciado || terminado) return;
@@ -42,7 +47,7 @@ export default function PantallaDeJuego() {
 
     const palabra = texto.trim().toLowerCase();
 
-    // Validaciones internas antes de consultar a api
+    // Validaciones internas antes de consultar a la api
     if (palabra === "") {
       setMensaje("Escribí una palabra");
       return;
@@ -51,8 +56,8 @@ export default function PantallaDeJuego() {
       setMensaje("La palabra no puede tener espacios");
       return;
     }
-    if (ultima && palabra[0] !== ultima[ultima.length - 1]) {
-      setMensaje(`Palabra inválida: tiene que empezar con "${ultima[ultima.length - 1]}"`);
+    if (ultima && palabra[0] !== letraInicial) {
+      setMensaje(`Palabra inválida: tiene que empezar con "${letraInicial}"`);
       return;
     }
     if (palabra.length === 1) {
@@ -93,51 +98,62 @@ export default function PantallaDeJuego() {
     );
   }
 
-  const ultima = palabras[palabras.length - 1];
-  const letraInicial = ultima ? ultima[ultima.length - 1] : null;
-
   return (
-    <div className="juego">
-      <h1 className="juego__titulo">Palabras Encadenadas</h1>
+    <>
+      <div className="juego">
+        <h1 className="juego__titulo">Palabras Encadenadas</h1>
 
-      <div className="juego__fila">
-        <div className="juego__bloque">
-          <h2>Letra</h2>
-          <Corazon>{letraInicial ? letraInicial.toUpperCase() : ""}</Corazon>
+        <div className="juego__fila">
+          <div className="juego__bloque">
+            <h2>Letra</h2>
+            <Corazon>{letraInicial ? letraInicial.toUpperCase() : ""}</Corazon>
+          </div>
+
+          <form className="juego__form" onSubmit={enviarPalabra}>
+            <input
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
+              placeholder={
+                palabras.length === 0
+                  ? "Escribí tu primera palabra"
+                  : "Siguiente palabra"
+              }
+              autoFocus
+            />
+          </form>
+
+          <div className="juego__bloque">
+            <h2>Tiempo restante</h2>
+            <Corazon>{tiempo}s</Corazon>
+          </div>
         </div>
 
-        <form className="juego__form" onSubmit={enviarPalabra}>
-          <input
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            placeholder={palabras.length === 0 ? "Escribí tu primera palabra" : "Siguiente palabra"}
-            autoFocus
-          />
-        </form>
+        {mensaje && <p className="juego__mensaje">{mensaje}</p>}
 
-        <div className="juego__bloque">
-          <h2>Tiempo restante</h2>
-          <Corazon>{tiempo}s</Corazon>
+        <div className="juego__abajo">
+          <div className="juego__cadena">
+            {palabras.length === 0 ? (
+              <span className="juego__vacio">
+                Acá van a aparecer las palabras que vayas encadenando
+              </span>
+            ) : (
+              palabras.join(" → ")
+            )}
+          </div>
+
+          <div className="juego__bloque">
+            <h2>Puntaje acumulado</h2>
+            <div className="juego__puntaje">{puntaje}</div>
+          </div>
         </div>
       </div>
 
-      {mensaje && <p className="juego__mensaje">{mensaje}</p>}
-
-      <div className="juego__abajo">
-        <div className="juego__cadena">
-          {palabras.length === 0 ? (
-            <span className="juego__vacio">Acá van a aparecer las palabras que vayas encadenando</span>
-          ) : (
-            palabras.join(" → ")
-          )}
-        </div>
-
-        <div className="juego__bloque">
-          <h2>Puntaje acumulado</h2>
-          <div className="juego__puntaje">{puntaje}</div>
-        </div>
+      <div className="juego__pie">
+        <Link to="/leaderboard" className="btn-leaderboard btn-pie">
+          Ver Leaderboard →
+        </Link>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -151,3 +167,5 @@ function Corazon({ children }) {
     </div>
   );
 }
+
+

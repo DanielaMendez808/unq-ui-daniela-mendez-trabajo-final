@@ -1,6 +1,6 @@
 .juego {
   max-width: 900px;
-  margin: 2rem auto;
+  margin: 2rem auto 0.8rem;
   padding: 2rem;
   background: #fff;
   border-radius: 12px;
@@ -120,6 +120,23 @@
   font-size: 1.4rem;
 }
 
+/* Botón debajo de la tarjeta, a la derecha */
+.juego__pie {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-pie {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* Celular */
 @media (max-width: 700px) {
   .juego {
@@ -137,12 +154,18 @@
   }
 
   .juego__form {
-    order: 3;          /* el input baja debajo de los dos corazones */
+    order: 3; /* el input baja debajo de los dos corazones */
     flex-basis: 100%;
   }
 
   .juego__abajo {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .juego__pie {
+    margin: 0;
+    padding: 1rem;
+    justify-content: center;
   }
 }

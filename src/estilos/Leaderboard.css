@@ -1,0 +1,101 @@
+.leaderboard {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.leaderboard__titulo {
+  font-size: 2.2rem;
+  margin: 0;
+}
+
+.leaderboard__sub {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+
+.leaderboard__tabla-wrap {
+  overflow-x: auto;
+}
+
+.leaderboard table {
+  width: 100%;
+  min-width: 560px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 8px;   
+}
+
+
+.leaderboard th {
+  padding: 0.5rem 0.8rem;
+  background: #c8d0da;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.leaderboard th:first-child {
+  width: 60px;
+  font-size: 1.2rem;
+}
+
+
+.leaderboard td {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.leaderboard td:first-child {
+  border-radius: 999px 0 0 999px;
+  font-weight: 700;
+}
+
+.leaderboard td:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+
+.leaderboard tbody tr:nth-child(9)  td { background: #b5e48c; }
+.leaderboard tbody tr:nth-child(2)  td { background: #d9ed92; }
+.leaderboard tbody tr:nth-child(3)  td { background: #b8e7ff; }
+.leaderboard tbody tr:nth-child(4)  td { background: #e7c7ff; }
+.leaderboard tbody tr:nth-child(5)  td { background: #e7c7ff; }
+.leaderboard tbody tr:nth-child(6)  td { background: #b5e48c; }
+.leaderboard tbody tr:nth-child(7)  td { background: #ffbfe4; }
+.leaderboard tbody tr:nth-child(8)  td { background: #b8e7ff; }
+.leaderboard tbody tr:nth-child(1)  td { background: #f396df; }
+.leaderboard tbody tr:nth-child(10) td { background: #ffee9c; }
+
+.leaderboard__volver {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cf3fd0, #ffb3f5);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.leaderboard__volver:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 700px) {
+  .leaderboard {
+    margin: 0;
+    padding: 1.2rem;
+    border-radius: 0;
+  }
+
+  .leaderboard__titulo {
+    font-size: 1.7rem;
+  }
+}
